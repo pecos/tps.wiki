@@ -39,43 +39,28 @@ $ bsub -nnodes 1 -Ip  -W 30 /bin/bash
 
 [now on compute node, run test suite...]
 make check
+...
 
+PASS: cyl3d.gpu.test 1 [cyl3d.cuda] check for input file inputs/input.dtconst.cyl
+PASS: cyl3d.gpu.test 2 [cyl3d.cuda] run tps with input -> inputs/input.dtconst.cyl
+PASS: cyl3d.gpu.test 3 [cyl3d.cuda] verify tps output with input -> inputs/input.dtconst.cyl
+PASS: cyl3d.gpu.test 4 [cyl3d.cuda] verify exit code if restart files missing
+PASS: cyl3d.gpu.test 5 [cyl3d.cuda] verify consistent solution with restart from 2 iters
+PASS: cyl3d.gpu.test 6 [cyl3d.cuda] verify tps output after variable p restart
+PASS: cyl3d.mflow.gpu.test 1 [cyl3d.gpu.mflow.outlet] check for input file inputs/input.2iters.mflow.dtconst.cyl
+FAIL: cyl3d.mflow.gpu.test 2 [cyl3d.gpu.mflow.outlet] verify outlet area calculation with input -> inputs/input.2iters.mflow.dtconst.cyl
+FAIL: cyl3d.mflow.gpu.test 3 [cyl3d.gpu.mflow.outlet] verify tps output with input -> inputs/input.2iters.mflow.dtconst.cyl
+ERROR: cyl3d.mflow.gpu.test - exited with status 1
+PASS: wedge.gpu.test 1 [2d/wedge] check for input file inputs/input.dtconst.wedge
+PASS: wedge.gpu.test 2 [2d/wedge] run tps with input -> inputs/input.dtconst.wedge
+PASS: wedge.gpu.test 3 [2d/wedge] verify computed inlet area in output -> wedge.log
+PASS: wedge.gpu.test 4 [2d/wedge] verify # of inlet faces detected -> wedge.log
+PASS: wedge.gpu.test 5 [2d/wedge] verify computed inlet outlet in output -> wedge.log
+PASS: wedge.gpu.test 6 [2d/wedge] verify # of outlet faces detected -> wedge.log
 ```
 
----
 
-#### GPU/gcc variant
-
----
-
-#### CPU/gcc variant build
-
-Setup modules environment:
-
-```
-ml swap xl gcc/8.3.1
-```
-
-Setup 3rd party s/w pointers:
+Note: The case with a mass flow outlet is aborting on Lassen - it runs on Marvin.
 
 
-```
-# shared s/w location where missing 3rd party libs are installed
-export SW_HOME=/usr/workspace/utaustin/software/lassen
 
-# install of bats used for regression tests
-export PATH=$SW_HOME/bats-1.3.0/bin:$PATH
-
-# setup modulepath 
-export MODULEPATH=$SW_HOME/modules/gcc:$MODULEPATH
-
-module load grvy mfem hypre metis
-
-```
-
-Build tps and quick sanity check
-```
-./bootstrap
-./configure
- make check
-```
