@@ -27,8 +27,8 @@ export PATH=$SW_HOME/bats-1.3.0/bin:$PATH
 Now, you should be able to build from cloned repo as follows:
 
 ```
-bootstrap
-configure --enable-gpu-cuda --with-cuda=$CUDA_HOME
+./bootstrap
+./configure CUDA_ARCH=sm_70 --enable-gpu-cuda --with-cuda=$CUDA_HOME 
 make -j 4
 ```
 
