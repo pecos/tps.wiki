@@ -35,4 +35,4 @@ To submit the above job script, issue:
 bsub < job.lsf
 ```
 
-In general, the thing to change in the example script is the number of compute nodes desired (`-nnodes)`. The total number GPUs and MPI ranks will be 4X this node count.
+In general, the thing to change in the example script is the number of compute nodes desired (the first line of the job script). The total number GPUs and MPI ranks will be 4X this node count.
