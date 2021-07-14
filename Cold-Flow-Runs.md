@@ -5,11 +5,9 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
 
 #### Config A:  50K mesh
 
-* [Run 1] - 40slpm
+* Flow rate - 40slpm
   * mesh -> `cold-flow-mod2-outlet.order3.50K.msh`
   * pressure-based outlet
-  * `CFL=0.5`, `p=1`
-  * Run through initial transient, say till `t=0.25secs` (<-- adjust to suite)
   * Example Quartz timing(s), Git Version:  4fde4fa
      * 9 nodes/320 MPI tasks
        * 0.074 secs/iteration (p1), Initial time-step: 1.7903731e-07s (CFL=0.5)
@@ -24,15 +22,20 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
        * 0.039 secs/iteration (p2) [~5.5 wall clock days/flow thru] 
        * 0.078 secs/iteration (p3) [~27 wall clock days/flow thru]
 
+* [Startup Run 1] - **start here, can restart with .h5 files from karl**
+  * Start with `CFL=0.5`, `p=1` on 40 nodes/1440 MPI tasks
+  * Run ~1-2 flow thru's
+
 
 * [Continuation Run 2]
-  * Pick up where Run 1 completed and raise order
+  * Pick up where Run 1 completed and raise order, will need to add `RESTART_FROM_AUX` option to runfile
   * `CFL=0.3`, `p=2`
+  * Run this for an additional flow thru
+  * Enable averaging and gather some results; decide on whether to then run `p=3` or alternate mesh
 
 * [Continuation Run 3]
-  * Also pick up where Run 1 completed and raise order
+  * Possibly pick up where Run 2 completed and raise order
   * `CFL=0.12`, `p=3`
-  * Can try to do at the same time as Continuation Run #2 if you can get the resources, if not, suggest to give priority to `p=2` case
 
 ---
 
@@ -41,9 +44,25 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
 * [Run 1] - 40slpm
   * mesh -> `cold-flow-mod2-outlet.order3.117K.msh`
   * pressure-based outlet
-  * `CFL=0.5`, `p=1`
-  * Run through initial transient, say till `t=0.25secs` (<-- adjust to suite)
-  * MPI Ranks = XX
-* [Run 2]
-  * Pick up where Run 1 completed and raise order
-  * `CFL=0.12`, `p=3`
+
+---
+
+### TPS build options I use with container on Quartz:
+
+To build, I just run singularity on the login node. I have a convenience script to launch the container with the following contents:
+
+```
+CONTAINER=mfem-mv2-psm:4.2.tps.r1
+
+singularity exec -B /p/lustre2/$USER:/home/ohpc \
+	    -B /var/run/munge/:/var/run/munge/ \
+	    -B /etc/slurm:/etc/slurm \
+	    --env SLURM_JOB_ID=$SLURM_JOB_ID \
+	    --cleanenv /usr/workspace/utaustin/containers/$CONTAINER /bin/bash --login
+```
+
+Once in the container, I change to the directory in my Quartz $HOME where tps is cloned and configure similarly to Marvin as follows:
+
+```
+./configure CXXFLAGS="-I$PETSC_INC" LDFLAGS="-L$PETSC_LIB -lpetsc"
+```
