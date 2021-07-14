@@ -10,7 +10,13 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet`.  Unt
   * pressure-based outlet
   * `CFL=0.5`, `p=1`
   * Run through initial transient, say till `t=0.25secs` (<-- adjust to suite)
-  * MPI Ranks = XX
+  * MPI Ranks = 320  (maps to eventually using 80 nodes on Lassen)
+  * Example Quartz timing(s), Git Version:  4fde4fa
+     * 0.074 secs/iteration (p1), Initial time-step: 1.7903731e-07s
+     * 0.302 secs/iteration (p3), Initial time-step: 4.2968955e-08s
+     * 
+
+
 * [Run 2]
   * Pick up where Run 1 completed and raise order
   * `CFL=0.12`, `p=3`
