@@ -25,9 +25,14 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
        * 0.078 secs/iteration (p3) [~27 wall clock days/flow thru]
 
 
-* [Run 2]
+* [Continuation Run 2]
   * Pick up where Run 1 completed and raise order
+  * `CFL=0.3`, `p=2`
+
+* [Continuation Run 3]
+  * Also pick up where Run 1 completed and raise order
   * `CFL=0.12`, `p=3`
+  * Can try to do at the same time as Continuation Run #2 if you can get the resources, if not, suggest to give priority to `p=2` case
 
 ---
 
