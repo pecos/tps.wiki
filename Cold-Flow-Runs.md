@@ -1,6 +1,6 @@
 ### Cold Flow Validation Run Startups (July 14)
 
-Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I uploaded new versions with higher-order elements [order=3] for the 50K and 117K sizes).  Until discrepancy is better understood on the precision differences between cpu/gpu results, recommendation is to start these runs off on Quartz. However, the sizing is chosen such that these can be transitioned to Lassen. Suggest focusing on the following two run configs; make sure to save HDF5 restart files in backup directories periodically.
+Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I uploaded new versions with higher-order elements [order=3] for the 50K and 117K sizes).  Until discrepancy is better understood on the precision differences between cpu/gpu results, recommendation is to start these runs off on Quartz. Suggest focusing on the following two run configs; make sure to save HDF5 restart files in backup directories periodically.
 
 
 #### Config A:  50K mesh
