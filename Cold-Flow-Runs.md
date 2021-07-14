@@ -64,5 +64,5 @@ singularity exec -B /p/lustre2/$USER:/home/ohpc \
 Once in the container, I change to the directory in my Quartz $HOME where tps is cloned and configure similarly to Marvin as follows:
 
 ```
-./configure CXXFLAGS="-I$PETSC_INC" LDFLAGS="-L$PETSC_LIB -lpetsc"
+./configure CXXFLAGS="-g -O3 -I$PETSC_INC" LDFLAGS="-L$PETSC_LIB -lpetsc"
 ```
