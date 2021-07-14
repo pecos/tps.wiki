@@ -6,7 +6,7 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet`.  Unt
 #### Config A:  50K mesh
 
 * [Run 1] - 40slpm
-  * mesh=cold-flow-mod2-outlet.50K.msh, 
+  * mesh -> `cold-flow-mod2-outlet.order3.50K.msh`
   * pressure-based outlet
   * `CFL=0.5`, `p=1`
   * Run through initial transient, say till `t=0.25secs` (<-- adjust to suite)
@@ -20,7 +20,7 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet`.  Unt
 #### Config B: 117K mesh
 
 * [Run 1] - 40slpm
-  * mesh=cold-flow-mod2-outlet.117K.msh, 
+  * mesh -> `cold-flow-mod2-outlet.order3.117K.msh`
   * pressure-based outlet
   * `CFL=0.5`, `p=1`
   * Run through initial transient, say till `t=0.25secs` (<-- adjust to suite)
