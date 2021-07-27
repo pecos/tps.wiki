@@ -25,6 +25,9 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
 * [Startup Run 1] - **start here, can restart with .h5 files from karl**
   * Start with `CFL=0.5`, `p=1` on 40 nodes/1440 MPI tasks
   * Run ~1-2 flow thru's
+  * [**Update 7/26/21**]:
+    * Ran ~4.4M iterations till nan'd using non-reflecting pressure outlet
+    * Restarted from ~4.2 iterations using reflecting pressure outlet BC and ran till 12M iterations (_t=1.77 secs_)
 
 
 * [Continuation Run 2]
@@ -32,6 +35,8 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
   * `CFL=0.3`, `p=2`
   * Run this for an additional flow thru
   * Enable averaging and gather some results; decide on whether to then run `p=3` or alternate mesh
+  * [**Update 7/26/21**]:
+    * Restarting from `p=1` at _t=1.77 secs_
 
 * [Continuation Run 3]
   * Possibly pick up where Run 2 completed and raise order
