@@ -37,6 +37,7 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
   * Enable averaging and gather some results; decide on whether to then run `p=3` or alternate mesh
   * [**Update 7/26/21**]:
     * Restarting from `p=1` at _t=1.77 secs_
+    * 0.039 secs/iteration; dt=8.716927e-08
 
 * [Continuation Run 3]
   * Possibly pick up where Run 2 completed and raise order
