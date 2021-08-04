@@ -21,6 +21,7 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
        * 0.021 secs/iteration (p1) [~1.76 wall clock days/flow thru]
        * 0.039 secs/iteration (p2) [~5.5 wall clock days/flow thru] 
        * 0.078 secs/iteration (p3) [~27 wall clock days/flow thru]
+         * reduced to 0.06418 secs/iteration (p3) with `be4bbfb` version
 
 * [Startup Run 1] - **start here, can restart with .h5 files from karl**
   * Start with `CFL=0.5`, `p=1` on 40 nodes/1440 MPI tasks
