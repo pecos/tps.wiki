@@ -45,6 +45,9 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
 * [Continuation Run 3]
   * Possibly pick up where Run 2 completed and raise order
   * `CFL=0.12`, `p=3`
+  * [**Update 8/4/21**]:
+    * Restarting from `p=2` at _t=2.89306_
+    * On 60 nodes -> 0.0488 secs/iteration
 
 ---
 
