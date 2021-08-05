@@ -35,7 +35,7 @@ make -j 4
 If all went well, you have a `libtps.a` library and `tps` executable in the `src/` subdirectory.  You can now run a quick check on a compute node.  You can access a compute node interactively on Lassen as follows (30 minute example):
 
 ```
-$ bsub -nnodes 1 -Ip  -W 30 /bin/bash
+$ bsub -nnodes 1 -ISs  -W 30 /bin/bash
 
 [now on compute node, run test suite...]
 make check
