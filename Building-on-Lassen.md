@@ -28,7 +28,7 @@ Now, you should be able to build from cloned repo as follows:
 
 ```
 ./bootstrap
-./configure CUDA_ARCH=sm_70 --enable-gpu-cuda --with-cuda=$CUDA_HOME 
+./configure CUDA_ARCH=sm_70 --enable-gpu-cuda --with-cuda=$CUDA_HOME --disable-valgrind
 make -j 4
 ```
 
