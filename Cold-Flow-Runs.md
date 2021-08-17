@@ -56,6 +56,7 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
     * Restarting from `p=2` at _t=2.89306_
       * On 60 nodes (2160 cores) -> 0.0488 secs/iteration, _dt=3.4272543e-08_
       * [~16.5 wall clock days/flow thru]
+  * enabled averaging at i=32000000 (every 25th timestep), t=3.13 secs
 
 ---
 
