@@ -44,6 +44,9 @@ Note: starting tet meshes in Box: `icp-torch/meshes/cold-flow-mod2-outlet` (I up
   * [**Update 8/6/21**]:
     * Completed 28.5M iterations (0.033287 secs/iter with two sets of perf mods)
     * _t=3.193_, so have a full flow thru at `p=2` -> 1.42 secs
+  * [**Update 8/17/21**]:
+    * Enabled averaging at i=28500010 (every 25th timestep), t=3.19 secs
+    * Ran till i=47500000 iters, t=4.82 secs (1.63 secs with averaging)
 
 * [Continuation Run 3]
   * Possibly pick up where Run 2 completed and raise order
