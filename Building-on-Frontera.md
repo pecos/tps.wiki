@@ -1,4 +1,4 @@
-Assuming you are starting with a default login environment using Intel compilers:
+Assuming you are starting with a default login environment using Intel compilers, this example builds the CPU version of TPS.
 
 
 ### Enable additional modules
