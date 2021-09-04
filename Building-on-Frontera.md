@@ -13,3 +13,9 @@ $ export MODULEPATH=/work/00161/karl/frontera/sw/modules/:$MODULEPATH
 $ ml load hypre metis
 $ ml load bats mfem grvy
 ```
+
+#### expose Hypre settings
+```
+export HYPRE_INC=$TACC_HYPRE_INC
+export HYPRE_LIB=$TACC_HYPRE_LIB
+```
