@@ -41,7 +41,10 @@ Currently Loaded Modules:
 ```
 
 #### Build and test
+
+The valgrind check does not fail as expected with icc, so disabling that:
+
 ```
-$ ./configure
+$ ./configure --disable-valgrind
 $ make check
 ```
