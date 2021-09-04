@@ -29,6 +29,17 @@ export HYPRE_INC=$TACC_HYPRE_INC
 export HYPRE_LIB=$TACC_HYPRE_LIB
 ```
 
+Current env:
+
+```
+$ ml list
+
+Currently Loaded Modules:
+  1) intel/19.1.1   4) autotools/1.2   7) pmix/3.1.4     10) TACC         13) bats/1.4.1   16) git-lfs/2.13.3
+  2) impi/19.0.9    5) python3/3.7.0   8) hwloc/1.11.12  11) hypre/2.19   14) grvy/0.35.0
+  3) git/2.24.1     6) cmake/3.20.3    9) xalt/2.10.27   12) metis/5.1.0  15) mfem/4.2
+```
+
 #### Build and test
 ```
 $ ./configure
