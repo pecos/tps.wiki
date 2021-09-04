@@ -29,7 +29,7 @@ export HYPRE_INC=$TACC_HYPRE_INC
 export HYPRE_LIB=$TACC_HYPRE_LIB
 ```
 
-Summary of current env:
+#### Summary of current env:
 
 ```
 $ ml list
