@@ -1,4 +1,4 @@
-As of PR #187, TPS can generate coverage metrics for the test suite.
+As of PR #188, TPS can generate coverage metrics for the test suite.
 
 ##### Dependencies
 
