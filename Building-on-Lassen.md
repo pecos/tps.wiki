@@ -19,10 +19,6 @@ export MODULEPATH=$SW_HOME/modules/gcc:$MODULEPATH
 ```
 module load grvy mfem-cuda hypre metis cuda/11.2.0
 ```
-* update path to resolve bats for regression tests: 
-```
-export PATH=$SW_HOME/bats-1.3.0/bin:$PATH
-```
 
 Now, you should be able to build from cloned repo as follows:
 
