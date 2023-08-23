@@ -1,4 +1,3 @@
-# Tips for TPS Developers
 This page contains a few tips on developing within `tps`.  The goal is for new developers to understand some expectations and best practices for the repository.  To begin, this page is simply a list of thoughts.  Possibly in the future it will be organized into a more coherent guide.  Either way, it is a work in progress.  If you have useful tips, feel free to edit or add content, or contact `oliver@oden.utexas.edu` with suggestions.
 
 ## Obtaining the code for development purposes
@@ -46,4 +45,5 @@ Finally, the remaining checks configure, build, and test `tps` (i.e., run `confi
 2. Notes on rebase (and why we love it)
 3. Style suggestions
 4. How to clean up when you add files you shouldn't
-5. ???
+5. How to add tests to the test suite
+6. How to edit or add workflows to github actions
